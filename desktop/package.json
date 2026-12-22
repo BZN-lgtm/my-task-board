@@ -1,0 +1,38 @@
+{
+  "name": "my-task-board",
+  "version": "1.1.0",
+  "description": "Offline task and notes board",
+  "main": "main.js",
+  "keywords": [],
+  "author": "Bilal Zubair",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "My Task Board",
+  "build": {
+    "appId": "com.bilal.taskboard",
+    "productName": "My Task Board",
+    "files": [
+      "main.js",
+      "preload.js",
+      "board.html",
+      "icon.png"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum",
+    "win": {
+      "icon": "icon.ico",
+      "signAndEditExecutable": true
+    }
+  },
+  "scripts": {
+    "prestart": "node -e \"require('fs').copyFileSync('../My-Task-Board.html','board.html')\"",
+    "start": "electron .",
+    "package": "npm run prestart && electron-builder --win dir --publish never && makensis setup.nsi"
+  },
+  "private": true
+}
